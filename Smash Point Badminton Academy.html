@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smash Point Badminton Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f3;--surface:#fff;--text:#12261d;--muted:#4f655a;--court:#1d6a4d;--deep:#0e3b2c;--line:#d6e2db;--shuttle:#f2c230;--on-shuttle:#2a2000;--danger:#b3261e;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a15;--surface:#14261f;--text:#e8f0ec;--muted:#9db3a8;--court:#3aa57b;--deep:#0a2a1f;--line:#24402f;--danger:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a15;--surface:#14261f;--text:#e8f0ec;--muted:#9db3a8;--court:#3aa57b;--deep:#0a2a1f;--line:#24402f;--danger:#ff8a80;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
+h1,h2,h3{font-weight:800;font-stretch:90%;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.3rem,8vw,4.2rem)}h2{font-size:clamp(1.6rem,5vw,2.4rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--shuttle);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--deep);color:#fff}
+.bar{max-width:1040px;margin:auto;padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;font-stretch:90%;text-decoration:none;font-size:1.1rem}
+nav{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a{text-decoration:none;padding:.4rem .75rem;border-radius:999px;font-size:.95rem;font-weight:600;color:#cfe3d9}
+nav a[aria-current="page"]{background:var(--shuttle);color:var(--on-shuttle)}
+nav a:hover{color:#fff}
+main{max-width:1040px;margin:auto;padding:1.5rem 1rem 3rem}
+.page{display:none}.page.on{display:block}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:10px;background:var(--shuttle);color:var(--on-shuttle)}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:var(--court);color:#fff;border-radius:18px;padding:clamp(1.5rem,5vw,3.5rem);position:relative;overflow:hidden;margin-bottom:2rem}
+.hero svg{position:absolute;right:-40px;top:50%;transform:translateY(-50%) rotate(-8deg);width:min(70%,460px);opacity:.28;pointer-events:none}
+.hero>*{position:relative}.hero p{font-size:1.1rem;color:#e3f1ea}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.2rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.card p{color:var(--muted);margin:0}.price{font-size:1.5rem;font-weight:800;color:var(--court);margin:.4rem 0}
+.stats{display:flex;gap:2rem;flex-wrap:wrap;margin:1.5rem 0}.stats b{display:block;font-size:2rem;font-weight:800}.stats span{color:var(--muted)}
+section+section{margin-top:2.5rem}
+.days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1rem}
+.day,.slot{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:.55rem .9rem;text-align:center}
+.day{flex:0 0 auto;min-width:76px;font-weight:600}
+.day[aria-pressed="true"]{background:var(--court);color:#fff;border-color:var(--court)}
+.slots{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.slot{font-weight:700}.slot small{display:block;font-weight:400;color:var(--muted)}
+.slot:hover:not(:disabled){border-color:var(--court)}
+.slot:disabled{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.legend{color:var(--muted);font-size:.9rem}
+form{display:grid;gap:1rem;max-width:520px}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input,select{font:inherit;padding:.7rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%}
+.err{color:var(--danger);font-size:.85rem;font-weight:500;min-height:1em}
+.ok{border-left:6px solid var(--court)}
+.ok dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:1rem 0 0}.ok dt{color:var(--muted)}.ok dd{margin:0;font-weight:600}
+footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.page.on{animation:in .25s ease-out}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#home">🏸 Smash Point Academy</a>
+<nav aria-label="Main">
+<a href="#home" data-p="home">Home</a><a href="#about" data-p="about">About us</a><a href="#slots" data-p="slots">Slots</a><a href="#booking" data-p="booking">Book</a>
+</nav></div></header>
+
+<main>
+<div id="home" class="page">
+<div class="hero">
+<svg viewBox="0 0 200 400" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><rect x="10" y="10" width="180" height="380"/><line x1="25" y1="10" x2="25" y2="390"/><line x1="175" y1="10" x2="175" y2="390"/><line x1="10" y1="200" x2="190" y2="200"/><line x1="10" y1="140" x2="190" y2="140"/><line x1="10" y1="260" x2="190" y2="260"/><line x1="100" y1="10" x2="100" y2="140"/><line x1="100" y1="260" x2="100" y2="390"/><line x1="10" y1="48" x2="190" y2="48"/><line x1="10" y1="352" x2="190" y2="352"/></svg>
+<h1>Train on court.<br>Play to win.</h1>
+<p>Coaching for kids, adults and competitive players, on six wooden courts with certified coaches.</p>
+<div class="row"><a class="btn" href="#slots">See open slots</a><a class="btn alt" href="#about">About the academy</a></div>
+</div>
+<section>
+<h2>Programs</h2>
+<div class="grid">
+<div class="card"><h3>Beginners</h3><p>Grip, footwork and basic strokes in small groups.</p><div class="price">₹1,500 / month</div></div>
+<div class="card"><h3>Junior league</h3><p>Ages 8 to 16. Drills, match play and tournament prep.</p><div class="price">₹2,500 / month</div></div>
+<div class="card"><h3>Advanced squad</h3><p>Fitness, tactics and video review for tournament players.</p><div class="price">₹3,500 / month</div></div>
+<div class="card"><h3>Court rental</h3><p>Book a court by the hour for you and your friends.</p><div class="price">₹400 / hour</div></div>
+</div>
+</section>
+</div>
+
+<div id="about" class="page">
+<h1>About us</h1>
+<p>Smash Point started with one court and a simple idea: every player improves faster with a coach who watches closely. Today we train over 200 players, from first-time holders of a racket to state-level competitors.</p>
+<div class="stats"><div><b>6</b><span>wooden courts</span></div><div><b>8</b><span>certified coaches</span></div><div><b>200+</b><span>active players</span></div></div>
+<section>
+<h2>How we coach</h2>
+<div class="grid">
+<div class="card"><h3>Small batches</h3><p>No more than six players per coach, so everyone gets feedback.</p></div>
+<div class="card"><h3>Fitness first</h3><p>Every session has footwork and conditioning built in.</p></div>
+<div class="card"><h3>Match practice</h3><p>Weekly games and monthly in-house tournaments.</p></div>
+</div>
+</section>
+<section>
+<h2>Visit us</h2>
+<p>Open daily, 6:00 AM to 9:00 PM. Call +91 90000 00000 or write to hello@smashpoint.example.</p>
+</section>
+</div>
+
+<div id="slots" class="page">
+<h1>Court slots</h1>
+<p>Pick a day, then tap a time to start your booking.</p>
+<div class="days" id="days" role="group" aria-label="Choose a day"></div>
+<div class="slots" id="slotGrid"></div>
+<p class="legend" style="margin-top:1rem">Each slot is one hour. Numbers show courts left.</p>
+</div>
+
+<div id="booking" class="page">
+<h1>Book a slot</h1>
+<form id="form" novalidate>
+<label>Full name<input id="name" autocomplete="name" required><span class="err" id="e-name"></span></label>
+<label>Phone number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="err" id="e-phone"></span></label>
+<label>Program<select id="program"><option>Beginners</option><option>Junior league</option><option>Advanced squad</option><option>Court rental</option></select></label>
+<label>Day<select id="bday"></select></label>
+<label>Time<select id="btime"></select><span class="err" id="e-time"></span></label>
+<button class="btn" type="submit">Confirm booking</button>
+</form>
+<div id="done" class="card ok" hidden aria-live="polite"></div>
+</div>
+</main>
+<footer>© 2026 Smash Point Badminton Academy</footer>
+
+<script>
+(function(){
+var TIMES=["06:00 AM","07:00 AM","08:00 AM","04:00 PM","05:00 PM","06:00 PM","07:00 PM","08:00 PM"];
+var CAP=6, taken={}, selDay=0, picked=null;
+try{taken=JSON.parse(localStorage.getItem("sp-taken")||"{}")}catch(e){taken={}}
+var days=[];var base=new Date();
+for(var i=0;i<7;i++){var d=new Date(base);d.setDate(base.getDate()+i);days.push(d)}
+function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function dayLabel(d,long){return d.toLocaleDateString("en-IN",long?{weekday:"long",day:"numeric",month:"short"}:{weekday:"short",day:"numeric"})}
+function seed(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function left(di,t){var k=dayKey(days[di])+"|"+t;return Math.max(0,CAP-(seed(k)%7)-(taken[k]||0))}
+function $(id){return document.getElementById(id)}
+
+function renderDays(){
+var el=$("days");el.innerHTML="";
+days.forEach(function(d,i){var b=document.createElement("button");b.className="day";b.type="button";b.textContent=i===0?"Today":dayLabel(d);b.setAttribute("aria-pressed",i===selDay);b.onclick=function(){selDay=i;renderDays();renderSlots()};el.appendChild(b)})}
+function renderSlots(){
+var el=$("slotGrid");el.innerHTML="";
+TIMES.forEach(function(t){var n=left(selDay,t);var b=document.createElement("button");b.type="button";b.className="slot";b.disabled=n===0;
+b.innerHTML=t+"<small>"+(n?n+" left":"Full")+"</small>";
+b.onclick=function(){picked={day:selDay,time:t};location.hash="booking"};el.appendChild(b)})}
+
+function fillBooking(){
+var bd=$("bday"),bt=$("btime"),cur=picked?picked.day:(+bd.value||0);
+bd.innerHTML="";days.forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=dayLabel(d,true);bd.appendChild(o)});
+bd.value=cur;fillTimes(picked?picked.time:null)}
+function fillTimes(want){
+var bt=$("btime"),di=+$("bday").value;bt.innerHTML="";
+TIMES.forEach(function(t){var n=left(di,t);var o=document.createElement("option");o.value=t;o.disabled=n===0;o.textContent=t+(n?" ("+n+" left)":" (full)");bt.appendChild(o)});
+if(want&&!bt.querySelector('option[value="'+want+'"]').disabled)bt.value=want;
+else{for(var i=0;i<bt.options.length;i++){if(!bt.options[i].disabled){bt.selectedIndex=i;break}}}}
+$("bday").onchange=function(){picked=null;fillTimes(null)};
+
+$("form").onsubmit=function(e){
+e.preventDefault();
+var name=$("name").value.trim(),phone=$("phone").value.replace(/[\s-]/g,""),ok=true;
+$("e-name").textContent=name.length<2?(ok=false,"Enter your full name."):"";
+$("e-phone").textContent=!/^\+?\d{10,13}$/.test(phone)?(ok=false,"Enter a valid phone number, 10 digits or more."):"";
+var di=+$("bday").value,t=$("btime").value;
+$("e-time").textContent=(!t||left(di,t)===0)?(ok=false,"Choose a time that still has courts."):"";
+if(!ok)return;
+var k=dayKey(days[di])+"|"+t;taken[k]=(taken[k]||0)+1;
+try{localStorage.setItem("sp-taken",JSON.stringify(taken))}catch(x){}
+var ref="SP"+(1000+Math.floor(Math.random()*9000));
+var done=$("done");
+done.innerHTML="<h3>Booking confirmed</h3><p>Show this reference at the front desk.</p><dl><dt>Reference</dt><dd>"+ref+"</dd><dt>Name</dt><dd></dd><dt>Program</dt><dd>"+$("program").value+"</dd><dt>When</dt><dd>"+dayLabel(days[di],true)+", "+t+"</dd></dl>";
+done.querySelectorAll("dd")[1].textContent=name;
+done.hidden=false;$("form").hidden=true;picked=null;done.scrollIntoView({block:"nearest"})};
+
+function route(){
+var h=(location.hash||"#home").slice(1);
+if(["home","about","slots","booking"].indexOf(h)<0)h="home";
+document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id===h)});
+document.querySelectorAll("nav a").forEach(function(a){if(a.dataset.p===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+if(h==="slots"){renderSlots()}
+if(h==="booking"){$("form").hidden=false;$("done").hidden=true;fillBooking()}
+window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+renderDays();route();
+})();
+</script>
+</body>
+</html>
